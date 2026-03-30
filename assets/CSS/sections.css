@@ -1,0 +1,27 @@
+html{
+    background: linear-gradient(var(--white), var(--white2));
+    scroll-behavior:smooth;
+}
+section{
+    padding: 3rem 0;
+}
+#navbar, section.even{
+    background: linear-gradient(var(--primario),var(--primario2));
+}
+footer{
+    background: linear-gradient(var(--black),var(--black2));
+    padding: 2rem 0;
+}
+hr{
+    height: .1rem;
+    max-width: 100%;
+    border: 0; /*Sin esta propiedad el borde del hr seria mas grande que la altura que asignamos. */
+    background-image: linear-gradient(to right ,rgba(0,0,0,0), var(--primario),rgba(0,0,0,0));
+}
+
+section.even hr{
+    background: linear-gradient(to right, rgba(0,0,0,0), var(--white),rgba(0,0,0,0));
+}
+section hr{
+    margin-bottom: 5rem;
+}

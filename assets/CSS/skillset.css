@@ -1,0 +1,84 @@
+/* NIVEL 1: El Grid (La Estantería) */
+.grid-container {
+    display: grid;
+    /* Crea columnas de 120px que se ajustan solas al ancho de pantalla */
+    grid-template-columns: repeat(auto-fit, 120px); 
+    gap: 4rem;              /* Espacio entre logos */
+    justify-content: center; /* Centra el grupo de iconos */
+    margin: 3rem auto;
+    padding: 1rem;
+}
+
+/* NIVEL 2: La Caja (El Wrapper que alinea los centros) */
+.skill-card {
+    position: relative;     /* Base para el tooltip */
+    width: 120px;
+    height: 120px;          /* Altura fija para que todos los centros coincidan */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.03); /* Fondo sutil profesional */
+    border-radius: 15px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+/* NIVEL 3: La Imagen (Domando a Illustrator) */
+.skill-card img {
+    width: 85px;            /* Tamaño visual estándar */
+    height: 85px;           /* Forzamos alto también para simetría */
+    object-fit: contain;    /* 🚀 LA MAGIA: Ajusta el logo sin deformarlo */
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+/* --- TOOLTIP (Tu SPAN) --- */
+.skill-card span {
+    position: absolute;
+    top: -45px;             /* Distancia fija desde el techo de la caja */
+    left: 50%;
+    transform: translate(-50%, 10px); /* Centrado horizontal */
+    width: auto;
+    min-width: 100px;
+    background-color: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    text-align: center;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    opacity: 0;             /* Invisible por defecto */
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease; /* 🚀 TRANSICIÓN SUAVE */
+    white-space: nowrap;
+    z-index: 10;
+}
+
+/* --- ESTADOS HOVER (Interactividad) --- */
+
+/* 1. Al tocar la CAJA, mostramos el SPAN */
+.skill-card:hover span {
+    opacity: 1;
+    transform: translate(-50%, 0px); /* Sube suavemente */
+}
+
+/* 2. Al tocar la CAJA, elevamos un poco la tarjeta */
+.skill-card:hover {
+    transform: translateY(-5px);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* 3. Al tocar la CAJA, agrandamos un pelín el logo */
+.skill-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Triangulito del Tooltip (Opcional pero pro) */
+.skill-card span::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.85) transparent transparent transparent;
+}
